@@ -1,0 +1,46 @@
+/* SynthCard.module.css */
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 1rem 1.1rem;
+  background-color: var(--bg-app);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.card:hover {
+  border-color: var(--primary);
+}
+
+.main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.main input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.title {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.title:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.done .title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}

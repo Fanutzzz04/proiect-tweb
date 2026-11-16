@@ -1,0 +1,6 @@
+{
+  "resource": "synthuri",
+  "title": "title",
+  "done": "owned",
+  "sample": { "synthesis_type": "analog" }
+}

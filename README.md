@@ -41,6 +41,8 @@ The app now lives in `frontend/`, built with Vite. The data from stage 2 moved i
 - [x] Stage 4: components rendered from data
 - [x] Stage 5: local state and events
 - [x] Stage 6: data from a mock API
+- [x] Stage 7: forms, validation, and POST requests
+- [x] Stage 8: routing and detail page
 
 ## Checklist Stage 1
 | ID | Requirement | Where (permalink) | How to check |
@@ -126,3 +128,45 @@ which is what stage 6 and stage 10 fix.
 | S6-R5 | fetch only in api.js, URL from env | [frontend/src/api.js](https://github.com/Fanutzzz04/tw-lab/blob/main/frontend/src/api.js), [frontend/.env.example](https://github.com/Fanutzzz04/tw-lab/blob/main/frontend/.env.example) | search project for fetch |
 | S6-R6 | README Stage 6 section + AI log | [README.md](https://github.com/Fanutzzz04/tw-lab/blob/main/README.md), [ai-log/etapa-06.md](https://github.com/Fanutzzz04/tw-lab/blob/main/ai-log/etapa-06.md) | read docs |
 | S6-R7 | commit "Stage 6" pushed | [Commit: Stage 6](https://github.com/Fanutzzz04/tw-lab/commits/main) | commit history |
+
+
+## Stage 7: controlled forms and saving to API
+New synthesizers can be added through a controlled form (`SynthForm`). Inputs are validated before submission (rejecting empty titles, titles over 100 characters, or invalid synthesis types) with clear inline feedback. Valid submissions send a `POST` request via `api.js` to persist the item in the mock API (`db.json`), updating the list immediately without a page reload.
+
+
+### Checklist Stage 7
+
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S7-R1 | controlled form inputs (`value` + `onChange`) | [frontend/src/components/SynthForm.jsx](https://github.com/Fanutzzz04/tw-lab/blob/main/frontend/src/components/SynthForm.jsx) | read, type in inputs |
+| S7-R2 | client-side validation with error message | [frontend/src/components/SynthForm.jsx](https://github.com/Fanutzzz04/tw-lab/blob/main/frontend/src/components/SynthForm.jsx) | submit empty or >100 chars |
+| S7-R3 | `POST` request in `api.js` persists item | [frontend/src/api.js](https://github.com/Fanutzzz04/tw-lab/blob/main/frontend/src/api.js), [frontend/db.json](https://github.com/Fanutzzz04/tw-lab/blob/main/frontend/db.json) | add synth, refresh page |
+| S7-R4 | list and header counters update after add | [frontend/src/App.jsx](https://github.com/Fanutzzz04/tw-lab/blob/main/frontend/src/App.jsx) | submit valid form |
+| S7-R5 | form resets and disables submit while saving | [frontend/src/components/SynthForm.jsx](https://github.com/Fanutzzz04/tw-lab/blob/main/frontend/src/components/SynthForm.jsx) | submit with API `--delay` |
+| S7-R6 | error handled if `POST` fails | [frontend/src/App.jsx](https://github.com/Fanutzzz04/tw-lab/blob/main/frontend/src/App.jsx) | stop API, submit form |
+| S7-R7 | README Stage 7 section + AI log | [README.md](https://github.com/Fanutzzz04/tw-lab/blob/main/README.md), [ai-log/etapa-07.md](https://github.com/Fanutzzz04/tw-lab/blob/main/ai-log/etapa-07.md) | read docs |
+| S7-R8 | commit "Stage 7" pushed | [Commit: Stage 7](https://github.com/Fanutzzz04/tw-lab/commits/main) | commit history |
+
+
+### Stage 8: Checklist
+
+| ID | Requirement | Where (permalink) | How to check |
+|---|---|---|---|
+| S8-R1 | header navigation changes page without reload | [`App.jsx`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/App.jsx), [`Layout.jsx`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/components/Layout.jsx) | click links, watch Network |
+| S8-R2 | click on an item opens its detail page | [`SynthCard.jsx`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/components/SynthCard.jsx), [`SynthDetaliuPage.jsx`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/pages/SynthDetaliuPage.jsx) | click a title |
+| S8-R3 | refresh on the detail URL works; missing id shows an error | [`SynthDetaliuPage.jsx`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/pages/SynthDetaliuPage.jsx) | refresh `/synthuri/1`, open `/synthuri/999` |
+| S8-R4 | unknown URL shows the app 404 page | [`App.jsx`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/App.jsx), [`NotFoundPage.jsx`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/pages/NotFoundPage.jsx) | open `/ceva` |
+| S8-R5 | each component has its `.module.css`; `index.css` only shared styles | [`components/`](https://github.com/Fanutzzz04/proiect-tweb/tree/main/frontend/src/components), [`pages/`](https://github.com/Fanutzzz04/proiect-tweb/tree/main/frontend/src/pages), [`index.css`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/index.css) | read |
+| S8-R6 | `data-testid` attributes from tables 7.3 and 8.2; detail route `/<resource>/:id` | [`Layout.jsx`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/components/Layout.jsx), [`SynthCard.jsx`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/components/SynthCard.jsx), [`SynthDetaliuPage.jsx`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/pages/SynthDetaliuPage.jsx), [`NotFoundPage.jsx`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/pages/NotFoundPage.jsx) | `querySelector` in the console |
+| S8-R7 | README Stage 8 section + AI log | [`README.md`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/README.md), [`ai-log/etapa-08.md`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/ai-log/etapa-08.md) | read |
+| S8-R8 | commit "Stage 8" pushed | [`commits/main`](https://github.com/Fanutzzz04/proiect-tweb/commits/main) | commit history |
+
+- [x] S8-R1 Navigarea din antet schimbă pagina fără reîncărcare.
+- [x] S8-R2 Un click pe un element deschide pagina lui de detaliu, cu datele corecte.
+- [x] S8-R3 Reîncărcarea pe adresa de detaliu funcționează, iar un id inexistent produce un mesaj de eroare.
+- [x] S8-R4 O adresă inexistentă duce la pagina 404 a aplicației.
+- [x] S8-R5 Fiecare componentă are propriul fișier `.module.css`, iar `index.css` conține doar stiluri comune.
+- [x] S8-R6 Atributele `data-testid` din tabelele 7.3 și 8.2 sunt prezente, iar ruta de detaliu este `/<resource>/:id`, cu resursa din `tw.json`.
+- [x] S8-R7 README-ul conține secțiunea etapei, iar `ai-log/etapa-08.md` este completat.
+- [x] S8-R8 Commit-ul `Stage 8:` este publicat pe GitHub.
+

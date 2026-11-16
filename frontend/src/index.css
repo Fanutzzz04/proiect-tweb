@@ -1,0 +1,232 @@
+/* ==========================================================================
+   STILURI GLOBALE: VARIABILE, ELEMENTE DE BAZĂ, CLASE COMUNE
+   Stilurile specifice componentelor stau în fișiere *.module.css
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================================================
+   VARIABILE DE CULOARE (LIGHT MODE)
+   ========================================================================== */
+:root {
+  --font-main: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+
+  --bg-app: #f4f5f7;
+  --bg-card: #ffffff;
+  --border: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-light: #eef2ff;
+
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+
+  --error-bg: #fef2f2;
+  --error-border: #fecaca;
+
+  --badge-analog-bg: #fff7ed;
+  --badge-analog-text: #c2410c;
+  --badge-digital-bg: #eff6ff;
+  --badge-digital-text: #1d4ed8;
+  --badge-modular-bg: #f0fdf4;
+  --badge-modular-text: #15803d;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --radius: 12px;
+}
+
+/* ==========================================================================
+   VARIABILE DE CULOARE (DARK MODE)
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-app: #0b0f19;
+    --bg-card: #111827;
+    --border: #1f2937;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --primary-light: #1e1b4b;
+
+    --danger: #f87171;
+    --danger-hover: #ef4444;
+
+    --error-bg: #2a1215;
+    --error-border: #4c1d24;
+
+    --badge-analog-bg: #27130a;
+    --badge-analog-text: #fb923c;
+    --badge-digital-bg: #0c1e3a;
+    --badge-digital-text: #60a5fa;
+    --badge-modular-bg: #0a2718;
+    --badge-modular-text: #4ade80;
+
+    --shadow-sm: none;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-app: #0b0f19;
+  --bg-card: #111827;
+  --border: #1f2937;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+
+  --primary: #6366f1;
+  --primary-hover: #818cf8;
+  --primary-light: #1e1b4b;
+
+  --danger: #f87171;
+  --danger-hover: #ef4444;
+
+  --error-bg: #2a1215;
+  --error-border: #4c1d24;
+
+  --badge-analog-bg: #27130a;
+  --badge-analog-text: #fb923c;
+  --badge-digital-bg: #0c1e3a;
+  --badge-digital-text: #60a5fa;
+  --badge-modular-bg: #0a2718;
+  --badge-modular-text: #4ade80;
+
+  --shadow-sm: none;
+}
+
+/* ==========================================================================
+   ELEMENTE DE BAZĂ
+   ========================================================================== */
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   PANOURI COMUNE
+   ========================================================================== */
+.panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   MESAJE DE STARE (ÎNCĂRCARE, LISTĂ GOALĂ, EROARE)
+   ========================================================================== */
+.info {
+  color: var(--text-muted);
+}
+
+.empty {
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+.error {
+  color: var(--danger);
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   BUTOANE COMUNE
+   ========================================================================== */
+.btn {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  border: 1px solid var(--danger);
+  background: transparent;
+  color: var(--danger);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   ETICHETE (BADGES) PENTRU TIPUL DE SINTEZĂ
+   ========================================================================== */
+.badge {
+  display: inline-block;
+  font-size: 0.725rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  text-transform: capitalize;
+}
+
+.badge-analog {
+  background-color: var(--badge-analog-bg);
+  color: var(--badge-analog-text);
+}
+
+.badge-digital {
+  background-color: var(--badge-digital-bg);
+  color: var(--badge-digital-text);
+}
+
+.badge-modular {
+  background-color: var(--badge-modular-bg);
+  color: var(--badge-modular-text);
+}
