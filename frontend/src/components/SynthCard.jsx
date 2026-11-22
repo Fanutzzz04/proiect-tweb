@@ -1,45 +1,84 @@
-// SynthCard.jsx
 import { Link } from "react-router-dom";
 import { ETICHETE_SINTEZA } from "../constants.js";
+import { useCart } from "../context/CartContext.jsx";
+import { useCurrency } from "../context/CurrencyContext.jsx";
+import SynthArtwork from "./SynthArtwork.jsx";
 import styles from "./SynthCard.module.css";
 
 export default function SynthCard({ synth, onToggle, onDelete }) {
+  const { addToCart } = useCart();
+  const { formatEur, formatRon } = useCurrency();
+
   return (
     <li
       className={synth.owned ? `${styles.card} ${styles.done}` : styles.card}
       data-testid="item"
       data-id={synth.id}
     >
-      <div className={styles.main}>
-        <input
-          type="checkbox"
-          checked={synth.owned}
-          onChange={() => onToggle(synth.id)}
-          aria-label={`Marchează ${synth.title}`}
-          data-testid="item-toggle"
-        />
-        <div>
-          <Link
-            to={`/synthuri/${synth.id}`}
-            className={styles.title}
-            data-testid="item-link"
-          >
-            {synth.title}
-          </Link>
-          <span className={`badge badge-${synth.synthesis_type}`}>
-            {ETICHETE_SINTEZA[synth.synthesis_type] ?? synth.synthesis_type}
-          </span>
+      <Link
+        to={`/synthuri/${synth.id}`}
+        className={styles.mediaLink}
+        tabIndex={-1}
+        aria-hidden="true"
+      >
+        <SynthArtwork synth={synth} />
+      </Link>
+
+      <div className={styles.metaRow}>
+        <span className="badge">
+          {ETICHETE_SINTEZA[synth.synthesis_type] ?? synth.synthesis_type}
+        </span>
+        <div className={styles.priceGroup}>
+          <span className={styles.price}>{formatEur(synth.price)}</span>
+          {synth.price > 0 && (
+            <span className={styles.priceRon}>≈ {formatRon(synth.price)}</span>
+          )}
         </div>
       </div>
 
-      <button
-        className="btn-danger"
-        onClick={() => onDelete(synth.id)}
-        aria-label={`Șterge ${synth.title}`}
-        data-testid="item-delete"
+      <Link
+        to={`/synthuri/${synth.id}`}
+        className={styles.title}
+        data-testid="item-link"
       >
-        Șterge
-      </button>
+        {synth.title}
+      </Link>
+
+      <p className={styles.desc}>
+        {synth.description ?? `${synth.polyphony ?? "Hardware"} · Disponibil în galerie.`}
+      </p>
+
+      <div className={styles.footerBar}>
+        <label className={styles.toggleLabel}>
+          <input
+            type="checkbox"
+            checked={synth.owned}
+            onChange={() => onToggle(synth.id)}
+            aria-label={`Wishlist ${synth.title}`}
+            data-testid="item-toggle"
+          />
+          <span>{synth.owned ? "În Wishlist" : "Wishlist"}</span>
+        </label>
+
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className={styles.cartLink}
+            onClick={() => addToCart(synth)}
+          >
+            + Coș
+          </button>
+          <button
+            type="button"
+            className="btn-danger"
+            onClick={() => onDelete(synth.id)}
+            aria-label={`Șterge ${synth.title}`}
+            data-testid="item-delete"
+          >
+            Șterge
+          </button>
+        </div>
+      </div>
     </li>
   );
 }

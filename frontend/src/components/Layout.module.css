@@ -1,59 +1,225 @@
 .header {
-  background-color: var(--bg-card);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
-  padding: 1rem 1.5rem;
 }
 
 .inner {
-  max-width: 1040px;
+  max-width: 1320px;
   margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
+  padding: 18px 32px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
+  gap: 20px;
 }
 
-.logo {
-  font-size: 1.35rem;
-  font-weight: 700;
+.brand {
+  justify-self: start;
+  text-decoration: none;
   color: var(--text-main);
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.logoText {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1;
+}
+
+.logoSub {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-top: 4px;
 }
 
 .nav {
   display: flex;
-  gap: 8px;
   align-items: center;
+  gap: 32px;
 }
 
 .link {
+  position: relative;
   color: var(--text-muted);
   text-decoration: none;
-  padding: 6px 12px;
-  border-radius: 8px;
+  font-size: 0.78rem;
   font-weight: 500;
-  transition: all 0.15s ease;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 6px 0;
+  transition: color 0.22s ease;
 }
 
-.link:hover {
-  color: var(--text-main);
-  background-color: var(--bg-app);
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.link:hover,
 .active {
-  color: var(--primary);
-  background-color: var(--primary-light);
+  color: var(--text-main);
+}
+
+.active::after {
+  transform: scaleX(1);
+}
+
+.actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.actionBtn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  transition: color 0.2s ease;
+}
+
+.actionBtn:hover {
+  color: var(--accent);
+}
+
+.cartCount {
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .main {
-  max-width: 1040px;
-  margin: 2rem auto;
-  padding: 0 1.5rem;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 48px 32px 88px;
+  min-height: calc(100vh - 180px);
+}
+
+.pageTransition {
+  animation: editorialFade 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .footer {
-  text-align: center;
+  border-top: 1px solid var(--border);
+  padding: 36px 32px;
+  background: var(--bg-app);
+}
+
+.footerInner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-muted);
-  padding: 2rem 1rem;
-  font-size: 0.875rem;
+}
+
+/* Buton plutitor discret pentru Wishlist */
+.floatingWishlist {
+  position: fixed;
+  right: 32px;
+  bottom: 28px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  box-shadow: var(--shadow-md);
+  color: var(--text-main);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.floatingWishlist:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.wishlistDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@keyframes editorialFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 820px) {
+  .inner {
+    grid-template-columns: 1fr auto;
+    padding: 16px 20px;
+  }
+
+  .nav {
+    grid-column: 1 / -1;
+    justify-content: center;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    gap: 22px;
+  }
+
+  .main {
+    padding: 28px 20px 64px;
+  }
+
+  .floatingWishlist {
+    right: 20px;
+    bottom: 20px;
+    padding: 10px 16px;
+  }
 }

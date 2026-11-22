@@ -1,232 +1,269 @@
 /* ==========================================================================
-   STILURI GLOBALE: VARIABILE, ELEMENTE DE BAZĂ, CLASE COMUNE
-   Stilurile specifice componentelor stau în fișiere *.module.css
+   EDITORIAL BOUTIQUE — VARIABILE GLOBALE & CLASE COMUNE
    ========================================================================== */
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* ==========================================================================
-   VARIABILE DE CULOARE (LIGHT MODE)
-   ========================================================================== */
 :root {
-  --font-main: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-main: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --bg-app: #f4f5f7;
-  --bg-card: #ffffff;
-  --border: #e2e8f0;
-  --text-main: #0f172a;
-  --text-muted: #64748b;
+  /* Light Mode — Galerie Crem-Fildeș */
+  --bg-app: #f7f4ef;
+  --bg-card: #fcfbf8;
+  --bg-elevated: #efeae1;
+  --glass-bg: rgba(247, 244, 239, 0.86);
+  --border: #e3ddd2;
+  --border-strong: #c9c0b1;
 
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --primary-light: #eef2ff;
+  --text-main: #161513;
+  --text-muted: #6e6960;
 
-  --danger: #ef4444;
-  --danger-hover: #dc2626;
+  --primary: #161513;
+  --primary-hover: #9a6b38;
+  --primary-light: rgba(154, 107, 56, 0.1);
+  --accent: #9a6b38;
 
-  --error-bg: #fef2f2;
-  --error-border: #fecaca;
+  --success: #2f684e;
+  --success-soft: rgba(47, 104, 78, 0.1);
 
-  --badge-analog-bg: #fff7ed;
-  --badge-analog-text: #c2410c;
-  --badge-digital-bg: #eff6ff;
-  --badge-digital-text: #1d4ed8;
-  --badge-modular-bg: #f0fdf4;
-  --badge-modular-text: #15803d;
+  --danger: #a63232;
+  --danger-hover: #822222;
+  --error-bg: rgba(166, 50, 50, 0.08);
+  --error-border: rgba(166, 50, 50, 0.28);
 
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
-  --radius: 12px;
+  --radius: 2px;
+  --shadow-sm: 0 2px 12px rgba(22, 21, 19, 0.04);
+  --shadow-md: 0 18px 40px rgba(22, 21, 19, 0.08);
 }
 
-/* ==========================================================================
-   VARIABILE DE CULOARE (DARK MODE)
-   ========================================================================== */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg-app: #0b0f19;
-    --bg-card: #111827;
-    --border: #1f2937;
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
+    --bg-app: #100f0e;
+    --bg-card: #171513;
+    --bg-elevated: #1f1c19;
+    --glass-bg: rgba(16, 15, 14, 0.86);
+    --border: #2a2622;
+    --border-strong: #3f3932;
 
-    --primary: #6366f1;
-    --primary-hover: #818cf8;
-    --primary-light: #1e1b4b;
+    --text-main: #f2efe9;
+    --text-muted: #9b9489;
 
-    --danger: #f87171;
-    --danger-hover: #ef4444;
+    --primary: #f2efe9;
+    --primary-hover: #c99b63;
+    --primary-light: rgba(201, 155, 99, 0.14);
+    --accent: #c99b63;
 
-    --error-bg: #2a1215;
-    --error-border: #4c1d24;
+    --success: #6fb894;
+    --success-soft: rgba(111, 184, 148, 0.12);
 
-    --badge-analog-bg: #27130a;
-    --badge-analog-text: #fb923c;
-    --badge-digital-bg: #0c1e3a;
-    --badge-digital-text: #60a5fa;
-    --badge-modular-bg: #0a2718;
-    --badge-modular-text: #4ade80;
+    --danger: #e07a7a;
+    --danger-hover: #f29494;
+    --error-bg: rgba(224, 122, 122, 0.1);
+    --error-border: rgba(224, 122, 122, 0.3);
 
-    --shadow-sm: none;
+    --shadow-sm: 0 2px 14px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 20px 44px rgba(0, 0, 0, 0.45);
   }
 }
 
 :root[data-theme="dark"] {
-  --bg-app: #0b0f19;
-  --bg-card: #111827;
-  --border: #1f2937;
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
+  --bg-app: #100f0e;
+  --bg-card: #171513;
+  --bg-elevated: #1f1c19;
+  --glass-bg: rgba(16, 15, 14, 0.86);
+  --border: #2a2622;
+  --border-strong: #3f3932;
 
-  --primary: #6366f1;
-  --primary-hover: #818cf8;
-  --primary-light: #1e1b4b;
+  --text-main: #f2efe9;
+  --text-muted: #9b9489;
 
-  --danger: #f87171;
-  --danger-hover: #ef4444;
+  --primary: #f2efe9;
+  --primary-hover: #c99b63;
+  --primary-light: rgba(201, 155, 99, 0.14);
+  --accent: #c99b63;
 
-  --error-bg: #2a1215;
-  --error-border: #4c1d24;
+  --success: #6fb894;
+  --success-soft: rgba(111, 184, 148, 0.12);
 
-  --badge-analog-bg: #27130a;
-  --badge-analog-text: #fb923c;
-  --badge-digital-bg: #0c1e3a;
-  --badge-digital-text: #60a5fa;
-  --badge-modular-bg: #0a2718;
-  --badge-modular-text: #4ade80;
+  --danger: #e07a7a;
+  --danger-hover: #f29494;
+  --error-bg: rgba(224, 122, 122, 0.1);
+  --error-border: rgba(224, 122, 122, 0.3);
 
-  --shadow-sm: none;
+  --shadow-sm: 0 2px 14px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 20px 44px rgba(0, 0, 0, 0.45);
 }
 
-/* ==========================================================================
-   ELEMENTE DE BAZĂ
-   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: var(--font-main);
   background-color: var(--bg-app);
   color: var(--text-main);
-  line-height: 1.5;
+  font-weight: 400;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 a {
-  color: var(--primary);
+  color: var(--text-main);
+  transition: color 0.22s ease;
+}
+
+a:hover {
+  color: var(--accent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
 }
 
-/* ==========================================================================
-   PANOURI COMUNE
-   ========================================================================== */
+/* Panouri editoriale */
 .panel {
   background-color: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
-  box-shadow: var(--shadow-sm);
+  padding: 32px;
 }
 
 .panel h2 {
-  margin-top: 0;
+  font-size: 1.75rem;
   margin-bottom: 12px;
-  font-size: 1.2rem;
-  font-weight: 600;
 }
 
-/* ==========================================================================
-   MESAJE DE STARE (ÎNCĂRCARE, LISTĂ GOALĂ, EROARE)
-   ========================================================================== */
+/* Mesaje de stare */
 .info {
   color: var(--text-muted);
+  font-size: 0.92rem;
+  padding: 2rem 0;
+  text-align: center;
 }
 
 .empty {
   color: var(--text-muted);
+  font-family: var(--font-serif);
   font-style: italic;
+  font-size: 1.2rem;
   text-align: center;
-  padding: 1.5rem 0;
+  padding: 3.5rem 1.5rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .error {
   color: var(--danger);
   background: var(--error-bg);
   border: 1px solid var(--error-border);
-  border-radius: 8px;
-  padding: 10px 12px;
+  padding: 12px 16px;
+  font-size: 0.86rem;
   margin-bottom: 1rem;
 }
 
-/* ==========================================================================
-   BUTOANE COMUNE
-   ========================================================================== */
+/* Butoane rafinate cu linii curate */
 .btn {
-  padding: 10px 14px;
-  border: none;
-  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
   background: var(--primary);
-  color: #ffffff;
-  font: inherit;
-  font-weight: 600;
+  color: var(--bg-app);
+  font-family: var(--font-main);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
 .btn:hover:not(:disabled) {
   background: var(--primary-hover);
-}
-
-.btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.btn-danger {
-  border: 1px solid var(--danger);
-  background: transparent;
-  color: var(--danger);
-  border-radius: 8px;
-  padding: 6px 12px;
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.btn-danger:hover {
-  background: var(--danger);
+  border-color: var(--primary-hover);
   color: #ffffff;
 }
 
-/* ==========================================================================
-   ETICHETE (BADGES) PENTRU TIPUL DE SINTEZĂ
-   ========================================================================== */
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-main);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-danger {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 4px 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-danger:hover {
+  color: var(--danger);
+  border-bottom-color: var(--danger);
+}
+
+/* Etichete discrete, stil catalog tipărit */
 .badge {
   display: inline-block;
-  font-size: 0.725rem;
-  font-weight: 600;
-  padding: 0.2rem 0.55rem;
-  border-radius: 6px;
-  text-transform: capitalize;
-}
-
-.badge-analog {
-  background-color: var(--badge-analog-bg);
-  color: var(--badge-analog-text);
-}
-
-.badge-digital {
-  background-color: var(--badge-digital-bg);
-  color: var(--badge-digital-text);
-}
-
-.badge-modular {
-  background-color: var(--badge-modular-bg);
-  color: var(--badge-modular-text);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: 2px;
 }
