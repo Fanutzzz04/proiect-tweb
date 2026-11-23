@@ -245,11 +245,14 @@ export default function SynthuriPage() {
           </p>
         )}
 
-        {error && (
-          <p className="error" data-testid="error">
-            {error}
-          </p>
-        )}
+        <p
+        data-testid="form-error"
+        className={error ? styles.error : undefined}
+        role="alert"
+        hidden={!error}
+      >
+        {error}
+      </p>
 
         {!loading && (
           <SynthList
@@ -261,23 +264,21 @@ export default function SynthuriPage() {
       </section>
 
       {/* 5. SECȚIUNEA ATELIER — FORMULARUL DE ADĂUGARE */}
-      <Reveal>
-        <section id="atelier" className={styles.atelierSection}>
-          <div className={styles.atelierInfo}>
-            <span className={styles.heroKicker}>Catalog &amp; Arhivare</span>
-            <h2>Adaugă un instrument nou în galerie</h2>
-            <p>
-              Completează fișa unui sintetizator nou pentru a-l salva direct în baza de date
-              a showroom-ului. Poți atașa o fotografie reală prin URL sau cale locală.
-            </p>
-            <div className={styles.atelierNote}>
-              Sincronizare directă cu API-ul REST · Validare instantanee
-            </div>
+      <section id="atelier" className={styles.atelierSection}>
+        <div className={styles.atelierInfo}>
+          <span className={styles.heroKicker}>Catalog &amp; Arhivare</span>
+          <h2>Adaugă un instrument nou în galerie</h2>
+          <p>
+            Completează fișa unui sintetizator nou pentru a-l salva direct în baza de date
+            a showroom-ului. Poți atașa o fotografie reală prin URL sau cale locală.
+          </p>
+          <div className={styles.atelierNote}>
+            Sincronizare directă cu API-ul REST · Validare instantanee
           </div>
+        </div>
 
-          <SynthForm onAdd={handleAdd} />
-        </section>
-      </Reveal>
+        <SynthForm onAdd={handleAdd} />
+      </section>
     </>
   );
 }

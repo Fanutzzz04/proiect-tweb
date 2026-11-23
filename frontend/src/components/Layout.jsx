@@ -28,7 +28,7 @@ export default function Layout() {
       <header className={styles.header}>
         <div className={styles.inner}>
           <Link to="/" className={styles.brand}>
-            <span className={styles.logoText}>SYNTHHUB</span>
+            <span className={styles.logoText}>SYNTHUB</span>
             <span className={styles.logoSub}>Atelier &amp; Galerie Audio</span>
           </Link>
 
@@ -75,7 +75,7 @@ export default function Layout() {
 
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
-          <span>SYNTHHUB · București · Colecție 2026</span>
+          <span>SYNTHUB · București · Colecție 2026</span>
           <span>Instrumente Electronice de Studio · UPB FIIR</span>
         </div>
       </footer>

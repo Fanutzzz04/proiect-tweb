@@ -5,9 +5,9 @@ export default function DesprePage() {
   return (
     <section className={`panel ${styles.wrapper}`}>
       <div>
-        <h2>Despre Atelierul SynthHub</h2>
+        <h2>Despre Atelierul SYNTHUB</h2>
         <p className={styles.lead}>
-          SynthHub este un showroom și magazin dedicat sintetizatoarelor hardware — de la
+          SYNTHUB este un showroom și magazin dedicat sintetizatoarelor hardware — de la
           instrumente analogice clasice la arhitecturi FM, hibride și sisteme modulare
           Eurorack, gândit pentru muzicieni, producători și pasionați de sunet.
         </p>

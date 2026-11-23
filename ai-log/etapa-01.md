@@ -8,7 +8,7 @@
 
 ## Key requests
 ### 1. HTML and CSS Mockup creation
-Asked: How to build a static mockup for SynthHub using semantic HTML, CSS Grid, Flexbox, and CSS variables.
+Asked: How to build a static mockup for SYNTHUB using semantic HTML, CSS Grid, Flexbox, and CSS variables.
 - Got: Suggested standard structure with header, form panel, card list panel, and footer.
 - Changed or rejected: Adapted category badge names to match synthesizer types (analog, digital, modular).
 

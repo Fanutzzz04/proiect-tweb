@@ -10,7 +10,7 @@ export default function NotFoundPage() {
       <p style={{ fontSize: "3rem", fontWeight: 800, color: "var(--primary)" }}>404</p>
       <h2 style={{ marginTop: "6px" }}>Pagina nu există</h2>
       <p className="info" style={{ padding: "8px 0 22px" }}>
-        Semnalul s-a pierdut pe traseu — adresa cerută nu corespunde niciunei rute din SynthHub.
+        Semnalul s-a pierdut pe traseu — adresa cerută nu corespunde niciunei rute din SYNTHUB.
       </p>
       <Link to="/" className="btn">
         Înapoi la catalog

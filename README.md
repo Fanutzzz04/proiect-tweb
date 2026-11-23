@@ -1,4 +1,4 @@
-# SynthHub
+# SyntHub
 A web application for browsing hardware synthesizers, managing a personal wishlist, and exploring studio accessories.
 
 ## Data model
@@ -24,29 +24,24 @@ Initial sample data used across early stages:
 ## AI usage
 | Tool | Used for |
 | --- | --- |
-| Gemini | CSS Grid & Editorial Boutique layout, HTML structure, JS array logic, Vite & React setup, REST API integration, controlled forms, React Router, CSS Modules, cart, wishlist, and EUR/RON currency conversion |
+| Gemini | CSS Grid & Editorial Boutique layout, HTML structure, JS array logic, Vite & React setup, REST API integration, controlled forms, React Router, CSS Modules, Express backend, cart, wishlist, and EUR/RON currency conversion |
 
 Details per stage: see the `ai-log/` folder.
 
 ## How to run
-Open two terminals inside `frontend/`:
+Open two terminals in the repository root:
 
+Terminal 1 — start the Express REST API (port `3001`):
 ```bash
-cd frontend
-npm install
+cd backend && npm install && npm run dev
 ```
 
-Terminal 1 — start the mock REST API (`json-server` on port `3001`):
+Terminal 2 — start the Vite dev server (port `5173`):
 ```bash
-npm run api
+cd frontend && npm install && npm run dev
 ```
 
-Terminal 2 — start the Vite dev server:
-```bash
-npm run dev
-```
-
-Then open the address printed in the terminal (`http://localhost:5173`). Make sure `frontend/.env` exists (based on `frontend/.env.example`) with `VITE_API_URL=http://localhost:3001`.
+Then open the address printed in the terminal (`http://localhost:5173`). Make sure `frontend/.env` exists (based on `frontend/.env.example`) with `VITE_API_URL=http://localhost:3001` and `backend/.env` (optional, based on `backend/.env.example`) with `PORT=3001` and `CORS_ORIGIN=http://localhost:5173`.
 
 ## Stage 2: data logic
 Plain JavaScript, no DOM. `echipamente.js` holds the array and the functions that read and change it. Results are printed in the browser console (F12).
@@ -64,7 +59,7 @@ The list lives in React state. Toggling and deleting work from the page, and the
 Hardcoded data was moved out of React into `frontend/db.json` and served via `json-server` (`npm run api`). All `fetch` calls are isolated in `frontend/src/api.js` using the base URL from `VITE_API_URL`, with dedicated loading and error states in the UI.
 
 ## Stage 7: controlled forms and saving to API
-New synthesizers can be added through a controlled form (`SynthForm`). Inputs are validated before submission (rejecting empty titles, titles over 100 characters, invalid synthesis types, or malformed YouTube URLs) with inline feedback. Valid submissions send a `POST` request via `api.js` to persist the item in `db.json`, updating the list immediately without a page reload.
+New synthesizers can be added through a controlled form (`SynthForm`). Inputs are validated before submission (rejecting empty titles, titles over 100 characters, invalid synthesis types, or malformed YouTube URLs) with inline feedback. Valid submissions send a `POST` request via `api.js` to persist the item, updating the list immediately without a page reload.
 
 ## Stage 8: routing, detail pages, and CSS Modules
 Client-side routing is implemented with `react-router-dom` inside a shared `Layout` component (header, theme toggle, persistent cart drawer, floating wishlist button, and footer). Routes include:
@@ -78,6 +73,9 @@ Client-side routing is implemented with `react-router-dom` inside a shared `Layo
 
 All components and pages use dedicated `.module.css` files, while `index.css` holds only global tokens and shared utility classes. All required `data-testid` attributes are preserved.
 
+## Stage 9: own backend
+`json-server` and `frontend/db.json` are gone. The API is a custom Express 5 server in `backend/` (`src/app.js` separated from `src/server.js`), exposing all five REST routes under `/synthuri` (`GET /`, `GET /:id`, `POST /`, `PATCH /:id`, `DELETE /:id`) plus `/health`, server-side validation with a field whitelist (`src/validation.js`), CORS configured for `http://localhost:5173`, a 404 handler, and centralized error middleware. `frontend/src/api.js` reads `{ error }` messages directly from server responses. Data is kept in memory and resets on server restart.
+
 ## Status
 - [x] Stage 1: static mockup
 - [x] Stage 2: data logic in JavaScript
@@ -87,6 +85,8 @@ All components and pages use dedicated `.module.css` files, while `index.css` ho
 - [x] Stage 6: data from a mock API
 - [x] Stage 7: forms, validation, and POST requests
 - [x] Stage 8: routing and detail page
+- [x] Stage 9: own backend with Express
+- [ ] Stage 10: MariaDB and full CRUD
 
 ## Checklist Stage 1
 | ID | Requirement | Where (permalink) | How to check |
@@ -179,3 +179,14 @@ All components and pages use dedicated `.module.css` files, while `index.css` ho
 | S8-R6 | `data-testid` attributes from tables 7.3 and 8.2; detail route `/<resource>/:id` | [`Layout.jsx`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/components/Layout.jsx), [`SynthCard.jsx`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/components/SynthCard.jsx), [`SynthDetaliuPage.jsx`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/pages/SynthDetaliuPage.jsx), [`NotFoundPage.jsx`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/pages/NotFoundPage.jsx) | `querySelector` in the console |
 | S8-R7 | README Stage 8 section + AI log | [`README.md`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/README.md), [`ai-log/etapa-08.md`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/ai-log/etapa-08.md) | read |
 | S8-R8 | commit "Stage 8" pushed | [`commits/main`](https://github.com/Fanutzzz04/proiect-tweb/commits/main) | commit history |
+
+## Checklist Stage 9
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S9-R1 | `npm run dev` in `backend/` starts the API on 3001 | [`backend/package.json`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/backend/package.json), [`server.js`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/backend/src/server.js) | run it, open `/health` |
+| S9-R2 | all five routes answer with the right codes | [`routes/synthuri.js`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/backend/src/routes/synthuri.js) | `curl` commands |
+| S9-R3 | invalid data returns 400 with a clear message | [`validation.js`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/backend/src/validation.js) | `POST` with empty title |
+| S9-R4 | React app works with `json-server` removed | [`frontend/package.json`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/package.json), [`api.js`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/api.js) | stop everything but backend |
+| S9-R5 | no CORS errors in the browser console | [`app.js`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/backend/src/app.js) | open browser console |
+| S9-R6 | README Stage 9 section + AI log | [`README.md`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/README.md), [`ai-log/etapa-09.md`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/ai-log/etapa-09.md) | read |
+| S9-R7 | commit `"Stage 9"` pushed | [`commits/main`](https://github.com/Fanutzzz04/proiect-tweb/commits/main) | commit history |

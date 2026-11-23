@@ -24,7 +24,7 @@ Prompt 1
 
 Răspunsul AI:
 
-A descompus pașii de lucru conform ghidului: instalarea strictă a versiunii json-server@0.17.4, structurarea colecției db.json pe tema proiectului SynthHub, adăugarea scriptului "api": "json-server --watch db.json --port 3001".
+A descompus pașii de lucru conform ghidului: instalarea strictă a versiunii json-server@0.17.4, structurarea colecției db.json pe tema proiectului SYNTHUB, adăugarea scriptului "api": "json-server --watch db.json --port 3001".
 
 A explicat rolul modulului api.js ca unic loc unde se apelează fetch și citirea variabilei de mediu cu operatorul ??.
 
@@ -38,7 +38,7 @@ Am configurat fișierul frontend/.env.example cu VITE_API_URL=http://localhost:3
 
 Prompt 2
 
-„fa-mi si readme dupa modelul : [Model README SynthHub]”
+„fa-mi si readme dupa modelul : [Model README SYNTHUB]”
 
 Răspunsul AI:
 

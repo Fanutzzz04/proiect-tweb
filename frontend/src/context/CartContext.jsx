@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
 const CartContext = createContext(null);
-const STORAGE_KEY = "synthhub_cart_v1";
+const STORAGE_KEY = "SYNTHUB_cart_v1";
 
 function loadInitialCart() {
   try {

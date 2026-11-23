@@ -212,7 +212,7 @@ export default function IstoriePage() {
   return (
     <>
       <section className={styles.header}>
-        <span className={styles.eyebrow}>Arhiva SynthHub · Cronologie Interactivă</span>
+        <span className={styles.eyebrow}>Arhiva SYNTHUB · Cronologie Interactivă</span>
         <h1>Istoria Sintetizatoarelor</h1>
         <p>
           De la antenele electromagnetice ale anilor ’20 până la sintetizatoarele hibride cu

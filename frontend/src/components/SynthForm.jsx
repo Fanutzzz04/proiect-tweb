@@ -1,202 +1,167 @@
 import { useState } from "react";
-import { TIPURI_SINTEZA } from "../constants.js";
 import styles from "./SynthForm.module.css";
 
-function extractYoutubeId(input) {
-  const trimmed = input.trim();
-  if (!trimmed) return "";
-
-  if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
-    return trimmed;
-  }
-
-  try {
-    const url = new URL(trimmed);
-    if (url.hostname.includes("youtu.be")) {
-      const id = url.pathname.replace(/^\//, "").split("/")[0];
-      return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : "";
-    }
-    if (url.hostname.includes("youtube.com")) {
-      const vParam = url.searchParams.get("v");
-      if (vParam && /^[a-zA-Z0-9_-]{11}$/.test(vParam)) return vParam;
-
-      const match = url.pathname.match(/\/(?:embed|shorts|live)\/([a-zA-Z0-9_-]{11})/);
-      if (match) return match[1];
-    }
-  } catch {
-    return "";
-  }
-
-  return "";
-}
+const TIPURI_OPTIONS = [
+  { value: "analog", label: "Analog" },
+  { value: "digital", label: "Digital" },
+  { value: "modular", label: "Modular" },
+  { value: "hybrid", label: "Hybrid" },
+  { value: "fm", label: "FM" },
+  { value: "groovebox", label: "Groovebox" },
+];
 
 export default function SynthForm({ onAdd }) {
   const [title, setTitle] = useState("");
-  const [synthesisType, setSynthesisType] = useState(TIPURI_SINTEZA[0].value);
+  const [synthesisType, setSynthesisType] = useState("analog");
   const [brand, setBrand] = useState("");
   const [price, setPrice] = useState("");
-  const [polyphony, setPolyphony] = useState("");
-  const [image, setImage] = useState("");
-  const [youtubeUrl, setYoutubeUrl] = useState("");
   const [description, setDescription] = useState("");
+  const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState(null);
 
   async function handleSubmit(e) {
     e.preventDefault();
+    setError("");
+
     const trimmedTitle = title.trim();
     if (!trimmedTitle) {
-      setError("Te rugăm să introduci modelul sintetizatorului.");
+      setError("Titlul sintetizatorului este obligatoriu.");
       return;
     }
 
-    const trimmedYoutube = youtubeUrl.trim();
-    const youtubeId = extractYoutubeId(trimmedYoutube);
-    if (trimmedYoutube && !youtubeId) {
-      setError("Link-ul YouTube nu este valid. Folosește un link complet (youtube.com sau youtu.be).");
-      return;
-    }
-
-    setError(null);
-    setSubmitting(true);
-
-    const parsedPrice = Number(price);
-    const newSynth = {
+    const payload = {
       title: trimmedTitle,
       synthesis_type: synthesisType,
       owned: false,
-      brand: brand.trim() || "Boutique Audio",
-      price: !Number.isNaN(parsedPrice) && parsedPrice > 0 ? parsedPrice : 0,
-      polyphony: polyphony.trim() || "Polifonic",
-      year: new Date().getFullYear(),
       inStock: true,
-      ...(image.trim() ? { image: image.trim() } : {}),
-      ...(youtubeId ? { youtubeId } : {}),
-      ...(description.trim() ? { description: description.trim() } : {}),
     };
 
+    if (brand.trim()) payload.brand = brand.trim();
+    if (price !== "" && !Number.isNaN(Number(price))) {
+      payload.price = Number(price);
+    }
+    if (description.trim()) payload.description = description.trim();
+
     try {
-      await onAdd(newSynth);
+      setSubmitting(true);
+      await onAdd(payload);
+
+      // Formularul se golește doar dacă salvarea a reușit
       setTitle("");
-      setSynthesisType(TIPURI_SINTEZA[0].value);
+      setSynthesisType("analog");
       setBrand("");
       setPrice("");
-      setPolyphony("");
-      setImage("");
-      setYoutubeUrl("");
       setDescription("");
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Eroare la adăugarea sintetizatorului.");
     } finally {
       setSubmitting(false);
     }
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit} data-testid="form" noValidate>
+    <form className={styles.form} onSubmit={handleSubmit} noValidate>
+      <div className={styles.header}>
+        <h2 className={styles.heading}>Adaugă sintetizator în colecție</h2>
+      </div>
+
       {error && (
-        <p className="error" role="alert">
+        <p data-testid="form-error" className={styles.error} role="alert">
           {error}
         </p>
       )}
 
-      <label className={styles.field}>
-        <span>Model sintetizator *</span>
-        <input
-          type="text"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder="Ex: Oberheim OB-X8"
-          aria-invalid={Boolean(error && !title.trim())}
-          data-testid="input-title"
-          required
-        />
-      </label>
-
-      <label className={styles.field}>
-        <span>Tip sinteză *</span>
-        <select
-          value={synthesisType}
-          onChange={(e) => setSynthesisType(e.target.value)}
-          data-testid="input-category"
-        >
-          {TIPURI_SINTEZA.map((tip) => (
-            <option key={tip.value} value={tip.value}>
-              {tip.label}
-            </option>
-          ))}
-        </select>
-      </label>
-
-      <div className={styles.divider}>Detalii magazin (opțional)</div>
-
-      <div className={styles.row}>
-        <label className={styles.field}>
-          <span>Producător</span>
+      <div className={styles.grid}>
+        <div className={styles.field}>
+          <label htmlFor="synth-title" className={styles.label}>
+            Nume model *
+          </label>
           <input
+            id="synth-title"
             type="text"
+            data-testid="form-title"
+            className={styles.input}
+            placeholder="Ex: Oberheim OB-X8"
+            value={title}
+            onChange={(e) => {
+              setTitle(e.target.value);
+              if (error) setError("");
+            }}
+            disabled={submitting}
+          />
+        </div>
+
+        <div className={styles.field}>
+          <label htmlFor="synth-type" className={styles.label}>
+            Tip sinteză
+          </label>
+          <select
+            id="synth-type"
+            className={styles.select}
+            value={synthesisType}
+            onChange={(e) => setSynthesisType(e.target.value)}
+            disabled={submitting}
+          >
+            {TIPURI_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className={styles.field}>
+          <label htmlFor="synth-brand" className={styles.label}>
+            Producător
+          </label>
+          <input
+            id="synth-brand"
+            type="text"
+            className={styles.input}
+            placeholder="Ex: Oberheim"
             value={brand}
             onChange={(e) => setBrand(e.target.value)}
-            placeholder="Ex: Moog"
+            disabled={submitting}
           />
-        </label>
+        </div>
 
-        <label className={styles.field}>
-          <span>Preț (EUR)</span>
+        <div className={styles.field}>
+          <label htmlFor="synth-price" className={styles.label}>
+            Preț (EUR)
+          </label>
           <input
+            id="synth-price"
             type="number"
             min="0"
+            className={styles.input}
+            placeholder="Ex: 4999"
             value={price}
             onChange={(e) => setPrice(e.target.value)}
-            placeholder="Ex: 1490"
+            disabled={submitting}
           />
-        </label>
+        </div>
       </div>
 
-      <label className={styles.field}>
-        <span>Polifonie</span>
+      <div className={styles.field}>
+        <label htmlFor="synth-description" className={styles.label}>
+          Descriere scurtă
+        </label>
         <input
+          id="synth-description"
           type="text"
-          value={polyphony}
-          onChange={(e) => setPolyphony(e.target.value)}
-          placeholder="Ex: 8 voci (Polifonic)"
-        />
-      </label>
-
-      <label className={styles.field}>
-        <span>URL fotografie</span>
-        <input
-          type="url"
-          value={image}
-          onChange={(e) => setImage(e.target.value)}
-          placeholder="https://... (opțional)"
-        />
-      </label>
-
-      <label className={styles.field}>
-        <span>Link video YouTube</span>
-        <input
-          type="url"
-          value={youtubeUrl}
-          onChange={(e) => setYoutubeUrl(e.target.value)}
-          placeholder="https://www.youtube.com/watch?v=... (opțional)"
-        />
-      </label>
-
-      <label className={styles.field}>
-        <span>Scurtă descriere</span>
-        <textarea
+          className={styles.input}
+          placeholder="Detalii arhitectură, oscilatoare, filtre..."
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="Caracteristici cheie, filtre, claviatură..."
+          disabled={submitting}
         />
-      </label>
+      </div>
 
       <button
         type="submit"
-        className="btn"
+        data-testid="form-submit"
+        className={styles.submitBtn}
         disabled={submitting}
-        data-testid="submit-button"
       >
         {submitting ? "Se salvează..." : "Adaugă în catalog"}
       </button>

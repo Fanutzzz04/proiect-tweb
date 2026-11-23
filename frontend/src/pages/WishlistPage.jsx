@@ -61,7 +61,7 @@ export default function WishlistPage() {
           <span className={styles.kicker}>Listă Personală</span>
           <h1>Wishlist</h1>
           <p className={styles.lead}>
-            Instrumentele salvate de tine din colecția SynthHub.
+            Instrumentele salvate de tine din colecția SYNTHUB.
           </p>
         </div>
 

@@ -32,7 +32,7 @@ export default function CartDrawer() {
       <div className={styles.backdrop} onClick={closeCart} aria-hidden="true" />
       <aside className={styles.drawer} aria-label="Coș de cumpărături">
         <div className={styles.header}>
-          <h2>Coșul tău SynthHub</h2>
+          <h2>Coșul tău SYNTHUB</h2>
           <button
             type="button"
             className={styles.closeBtn}

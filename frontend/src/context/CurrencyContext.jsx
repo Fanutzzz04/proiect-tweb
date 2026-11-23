@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
 const CurrencyContext = createContext(null);
-const CACHE_KEY = "synthhub_eur_ron_v2";
+const CACHE_KEY = "SYNTHUB_eur_ron_v2";
 const FALLBACK_RATE = 5.09;
 
 function loadCachedRate() {
