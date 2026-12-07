@@ -1,7 +1,7 @@
 import { useState } from "react";
 import styles from "./SynthForm.module.css";
 
-const TIPURI_OPTIONS = [
+const TIPURI_SINTEZA = [
   { value: "analog", label: "Analog" },
   { value: "digital", label: "Digital" },
   { value: "modular", label: "Modular" },
@@ -10,160 +10,202 @@ const TIPURI_OPTIONS = [
   { value: "groovebox", label: "Groovebox" },
 ];
 
-export default function SynthForm({ onAdd }) {
-  const [title, setTitle] = useState("");
-  const [synthesisType, setSynthesisType] = useState("analog");
-  const [brand, setBrand] = useState("");
-  const [price, setPrice] = useState("");
-  const [description, setDescription] = useState("");
-  const [error, setError] = useState("");
-  const [submitting, setSubmitting] = useState(false);
+const TITLE_MAX = 100;
+
+const GOL = {
+  title: "",
+  synthesis_type: "analog",
+  categorie_id: null,
+  owned: false,
+  brand: "",
+  price: "",
+  description: "",
+};
+
+export default function SynthForm({
+  categorii = [],
+  initial = GOL,
+  onSubmit,
+  submitLabel = "Adaugă",
+  resetDupaSalvare = true,
+  arataStatus = false,
+}) {
+  const [title, setTitle] = useState(initial.title ?? "");
+  const [synthesisType, setSynthesisType] = useState(
+    initial.synthesis_type ?? "analog"
+  );
+  const [categorieId, setCategorieId] = useState(initial.categorie_id ?? null);
+  const [owned, setOwned] = useState(Boolean(initial.owned));
+  const [brand, setBrand] = useState(initial.brand ?? "");
+  const [price, setPrice] = useState(initial.price ?? "");
+  const [description, setDescription] = useState(initial.description ?? "");
+  const [eroare, setEroare] = useState("");
+  const [trimite, setTrimite] = useState(false);
+
+  function valideaza() {
+    const t = title.trim();
+    if (t === "") return "Titlul este obligatoriu.";
+    if (t.length > TITLE_MAX) {
+      return `Titlul are maximum ${TITLE_MAX} de caractere.`;
+    }
+    return "";
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
-    setError("");
-
-    const trimmedTitle = title.trim();
-    if (!trimmedTitle) {
-      setError("Titlul sintetizatorului este obligatoriu.");
+    const mesaj = valideaza();
+    if (mesaj) {
+      setEroare(mesaj);
       return;
     }
 
-    const payload = {
-      title: trimmedTitle,
-      synthesis_type: synthesisType,
-      owned: false,
-      inStock: true,
-    };
-
-    if (brand.trim()) payload.brand = brand.trim();
-    if (price !== "" && !Number.isNaN(Number(price))) {
-      payload.price = Number(price);
-    }
-    if (description.trim()) payload.description = description.trim();
-
+    setEroare("");
+    setTrimite(true);
     try {
-      setSubmitting(true);
-      await onAdd(payload);
+      await onSubmit({
+        title: title.trim(),
+        synthesis_type: synthesisType,
+        categorie_id: categorieId,
+        owned,
+        brand: brand.trim() || null,
+        price:
+          price !== "" && !Number.isNaN(Number(price)) ? Number(price) : null,
+        description: description.trim() || null,
+      });
 
-      // Formularul se golește doar dacă salvarea a reușit
-      setTitle("");
-      setSynthesisType("analog");
-      setBrand("");
-      setPrice("");
-      setDescription("");
+      if (resetDupaSalvare) {
+        setTitle(GOL.title);
+        setSynthesisType(GOL.synthesis_type);
+        setCategorieId(GOL.categorie_id);
+        setOwned(GOL.owned);
+        setBrand(GOL.brand);
+        setPrice(GOL.price);
+        setDescription(GOL.description);
+      }
     } catch (err) {
-      setError(err.message || "Eroare la adăugarea sintetizatorului.");
+      setEroare(err.message);
     } finally {
-      setSubmitting(false);
+      setTrimite(false);
     }
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit} noValidate>
-      <div className={styles.header}>
-        <h2 className={styles.heading}>Adaugă sintetizator în colecție</h2>
-      </div>
+    <form
+      className={styles.form}
+      onSubmit={handleSubmit}
+      noValidate
+      data-testid="form"
+    >
+      <label>
+        Titlu
+        <input
+          type="text"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="Ex: Oberheim OB-X8"
+          maxLength={TITLE_MAX}
+          aria-invalid={Boolean(eroare)}
+          data-testid="form-title"
+          disabled={trimite}
+        />
+      </label>
 
-      {error && (
-        <p data-testid="form-error" className={styles.error} role="alert">
-          {error}
+      <label>
+        Tip sinteză
+        <select
+          value={synthesisType}
+          onChange={(e) => setSynthesisType(e.target.value)}
+          data-testid="form-synthesis_type"
+          disabled={trimite}
+        >
+          {TIPURI_SINTEZA.map((t) => (
+            <option key={t.value} value={t.value}>
+              {t.label}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label>
+        Categorie
+        {/* valorile din select sunt text; se convertesc înapoi în număr sau null */}
+        <select
+          value={categorieId ?? ""}
+          onChange={(e) =>
+            setCategorieId(e.target.value === "" ? null : Number(e.target.value))
+          }
+          data-testid="form-categorie_id"
+          disabled={trimite}
+        >
+          <option value="">Fără categorie</option>
+          {categorii.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.nume}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label>
+        Producător
+        <input
+          type="text"
+          value={brand}
+          onChange={(e) => setBrand(e.target.value)}
+          placeholder="Ex: Oberheim"
+          disabled={trimite}
+        />
+      </label>
+
+      <label>
+        Preț (EUR)
+        <input
+          type="number"
+          min="0"
+          value={price}
+          onChange={(e) => setPrice(e.target.value)}
+          placeholder="Ex: 4999"
+          disabled={trimite}
+        />
+      </label>
+
+      <label>
+        Descriere
+        <input
+          type="text"
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          placeholder="Scurtă prezentare..."
+          disabled={trimite}
+        />
+      </label>
+
+      {arataStatus && (
+        <label className={styles.checkbox}>
+          <input
+            type="checkbox"
+            checked={owned}
+            onChange={(e) => setOwned(e.target.checked)}
+            data-testid="form-owned"
+            disabled={trimite}
+          />
+          În studio (deținut)
+        </label>
+      )}
+
+      {eroare && (
+        <p className="error" data-testid="form-error">
+          {eroare}
         </p>
       )}
 
-      <div className={styles.grid}>
-        <div className={styles.field}>
-          <label htmlFor="synth-title" className={styles.label}>
-            Nume model *
-          </label>
-          <input
-            id="synth-title"
-            type="text"
-            data-testid="form-title"
-            className={styles.input}
-            placeholder="Ex: Oberheim OB-X8"
-            value={title}
-            onChange={(e) => {
-              setTitle(e.target.value);
-              if (error) setError("");
-            }}
-            disabled={submitting}
-          />
-        </div>
-
-        <div className={styles.field}>
-          <label htmlFor="synth-type" className={styles.label}>
-            Tip sinteză
-          </label>
-          <select
-            id="synth-type"
-            className={styles.select}
-            value={synthesisType}
-            onChange={(e) => setSynthesisType(e.target.value)}
-            disabled={submitting}
-          >
-            {TIPURI_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className={styles.field}>
-          <label htmlFor="synth-brand" className={styles.label}>
-            Producător
-          </label>
-          <input
-            id="synth-brand"
-            type="text"
-            className={styles.input}
-            placeholder="Ex: Oberheim"
-            value={brand}
-            onChange={(e) => setBrand(e.target.value)}
-            disabled={submitting}
-          />
-        </div>
-
-        <div className={styles.field}>
-          <label htmlFor="synth-price" className={styles.label}>
-            Preț (EUR)
-          </label>
-          <input
-            id="synth-price"
-            type="number"
-            min="0"
-            className={styles.input}
-            placeholder="Ex: 4999"
-            value={price}
-            onChange={(e) => setPrice(e.target.value)}
-            disabled={submitting}
-          />
-        </div>
-      </div>
-
-      <div className={styles.field}>
-        <label htmlFor="synth-description" className={styles.label}>
-          Descriere scurtă
-        </label>
-        <input
-          id="synth-description"
-          type="text"
-          className={styles.input}
-          placeholder="Detalii arhitectură, oscilatoare, filtre..."
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          disabled={submitting}
-        />
-      </div>
-
       <button
         type="submit"
+        className="btn"
+        disabled={trimite}
         data-testid="form-submit"
-        className={styles.submitBtn}
-        disabled={submitting}
       >
-        {submitting ? "Se salvează..." : "Adaugă în catalog"}
+        {trimite ? "Se salvează..." : submitLabel}
       </button>
     </form>
   );

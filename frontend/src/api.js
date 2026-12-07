@@ -44,3 +44,8 @@ export function deleteSynth(id) {
 export function fetchSynth(id) {
   return request(`/synthuri/${id}`);
 }
+
+
+export function fetchCategorii() {
+  return request("/categorii");
+}

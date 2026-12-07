@@ -4,7 +4,13 @@ import SynthList from "../components/SynthList.jsx";
 import SynthForm from "../components/SynthForm.jsx";
 import Reveal from "../components/Reveal.jsx";
 import { TIPURI_SINTEZA } from "../constants.js";
-import { createSynth, deleteSynth, fetchSynthuri, updateSynth } from "../api.js";
+import {
+  createSynth,
+  deleteSynth,
+  fetchCategorii,
+  fetchSynthuri,
+  updateSynth,
+} from "../api.js";
 import styles from "./SynthuriPage.module.css";
 
 const BRANDS = [
@@ -22,6 +28,7 @@ const BRANDS = [
 
 export default function SynthuriPage() {
   const [synthuri, setSynthuri] = useState([]);
+  const [categorii, setCategorii] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [search, setSearch] = useState("");
@@ -32,8 +39,15 @@ export default function SynthuriPage() {
     let ignore = false;
     async function load() {
       try {
-        const data = await fetchSynthuri();
-        if (!ignore) setSynthuri(data);
+        // cele două cereri pleacă în paralel
+        const [dateSynthuri, dateCategorii] = await Promise.all([
+          fetchSynthuri(),
+          fetchCategorii(),
+        ]);
+        if (!ignore) {
+          setSynthuri(dateSynthuri);
+          setCategorii(dateCategorii);
+        }
       } catch (err) {
         if (!ignore) setError(err.message);
       } finally {
@@ -48,11 +62,12 @@ export default function SynthuriPage() {
 
   async function handleAdd(synth) {
     const creat = await createSynth(synth);
-    setSynthuri((prev) => [...prev, creat]);
+    setSynthuri((prev) => [creat, ...prev]); // cele mai noi primele, ca la server
   }
 
   async function handleToggle(id) {
     const synth = synthuri.find((s) => s.id === id);
+    if (!synth) return;
     try {
       const actualizat = await updateSynth(id, { owned: !synth.owned });
       setSynthuri((prev) => prev.map((s) => (s.id === id ? actualizat : s)));
@@ -75,7 +90,8 @@ export default function SynthuriPage() {
 
   const filtered = synthuri
     .filter((s) => {
-      const matchesType = selectedType === "all" || s.synthesis_type === selectedType;
+      const matchesType =
+        selectedType === "all" || s.synthesis_type === selectedType;
       const q = search.trim().toLowerCase();
       const matchesSearch =
         q === "" ||
@@ -94,14 +110,16 @@ export default function SynthuriPage() {
       {/* 1. HERO EDITORIAL — ACASĂ */}
       <section className={styles.hero}>
         <div>
-          <span className={styles.heroKicker}>Colecție de Studio · Ediția 2026</span>
+          <span className={styles.heroKicker}>
+            Colecție de Studio · Ediția 2026
+          </span>
           <h1 className={styles.heroTitle}>
             Sculptura sunetului <em>analogic</em> și modern.
           </h1>
           <p className={styles.heroLead}>
-            O galerie dedicată sintetizatoarelor hardware de referință — de la circuite
-            discrete cu panouri din lemn de nuc, până la sisteme modulare și arhitecturi FM
-            contemporane.
+            O galerie dedicată sintetizatoarelor hardware de referință — de la
+            circuite discrete cu panouri din lemn de nuc, până la sisteme
+            modulare și arhitecturi FM contemporane.
           </p>
           <div className={styles.heroActions}>
             <a href="#catalog" className="btn">
@@ -158,9 +176,9 @@ export default function SynthuriPage() {
             <span className={styles.heroKicker}>Filozofia Sunetului</span>
             <h2>Fiecare oscilator are o amprentă irepetabilă.</h2>
             <p>
-              Selectăm exclusiv instrumente aflate în producție activă, construite cu
-              componente de studio, claviaturi expresive cu aftertouch și control tactil
-              fără compromis.
+              Selectăm exclusiv instrumente aflate în producție activă,
+              construite cu componente de studio, claviaturi expresive cu
+              aftertouch și control tactil fără compromis.
             </p>
             <div className={styles.metrics}>
               <div>
@@ -216,10 +234,16 @@ export default function SynthuriPage() {
             </select>
           </div>
 
-          <div className={styles.pills} role="group" aria-label="Filtrare tip sinteză">
+          <div
+            className={styles.pills}
+            role="group"
+            aria-label="Filtrare tip sinteză"
+          >
             <button
               type="button"
-              className={`${styles.pill} ${selectedType === "all" ? styles.pillActive : ""}`}
+              className={`${styles.pill} ${
+                selectedType === "all" ? styles.pillActive : ""
+              }`}
               onClick={() => setSelectedType("all")}
             >
               Toate ({synthuri.length})
@@ -245,14 +269,11 @@ export default function SynthuriPage() {
           </p>
         )}
 
-        <p
-        data-testid="form-error"
-        className={error ? styles.error : undefined}
-        role="alert"
-        hidden={!error}
-      >
-        {error}
-      </p>
+        {error && (
+          <p className="error" data-testid="error" role="alert">
+            {error}
+          </p>
+        )}
 
         {!loading && (
           <SynthList
@@ -269,15 +290,16 @@ export default function SynthuriPage() {
           <span className={styles.heroKicker}>Catalog &amp; Arhivare</span>
           <h2>Adaugă un instrument nou în galerie</h2>
           <p>
-            Completează fișa unui sintetizator nou pentru a-l salva direct în baza de date
-            a showroom-ului. Poți atașa o fotografie reală prin URL sau cale locală.
+            Completează fișa unui sintetizator nou pentru a-l salva direct în
+            baza de date a showroom-ului. Poți atașa o fotografie reală prin URL
+            sau cale locală.
           </p>
           <div className={styles.atelierNote}>
             Sincronizare directă cu API-ul REST · Validare instantanee
           </div>
         </div>
 
-        <SynthForm onAdd={handleAdd} />
+        <SynthForm categorii={categorii} onSubmit={handleAdd} />
       </section>
     </>
   );

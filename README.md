@@ -190,3 +190,18 @@ All components and pages use dedicated `.module.css` files, while `index.css` ho
 | S9-R5 | no CORS errors in the browser console | [`app.js`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/backend/src/app.js) | open browser console |
 | S9-R6 | README Stage 9 section + AI log | [`README.md`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/README.md), [`ai-log/etapa-09.md`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/ai-log/etapa-09.md) | read |
 | S9-R7 | commit `"Stage 9"` pushed | [`commits/main`](https://github.com/Fanutzzz04/proiect-tweb/commits/main) | commit history |
+
+
+## Checklist Stage 10
+
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S10-R1 | three tables with primary and foreign keys | [`database/schema.sql`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/database/schema.sql) | read |
+| S10-R2 | data survives server and container restart | [`docker-compose.yml`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/docker-compose.yml) | restart, refresh |
+| S10-R3 | list shows the category name via JOIN | [`routes/synthuri.js`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/backend/src/routes/synthuri.js) | open the list |
+| S10-R4 | add, edit, toggle, delete from the UI | [`SynthDetaliuPage.jsx`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/pages/SynthDetaliuPage.jsx) | try each |
+| S10-R5 | no SQL built from client values | [`routes/synthuri.js`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/backend/src/routes/synthuri.js) | search for `${` in queries |
+| S10-R6 | `.env` not on GitHub, app user is not root | [`.gitignore`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/.gitignore), [`backend/.env.example`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/backend/.env.example) | repo file list |
+| S10-R7 | compose up starts the DB, down -v resets it | [`docker-compose.yml`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/docker-compose.yml) | run both |
+| S10-R8 | README Stage 10 section + AI log | [`README.md`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/README.md), [`ai-log/etapa-10.md`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/ai-log/etapa-10.md) | read |
+| S10-R9 | commit `"Stage 10"` pushed | [`commits/main`](https://github.com/Fanutzzz04/proiect-tweb/commits/main) | commit history |

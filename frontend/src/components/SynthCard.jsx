@@ -25,9 +25,15 @@ export default function SynthCard({ synth, onToggle, onDelete }) {
       </Link>
 
       <div className={styles.metaRow}>
-        <span className="badge">
-          {ETICHETE_SINTEZA[synth.synthesis_type] ?? synth.synthesis_type}
-        </span>
+        <div className={styles.badges}>
+          <span className="badge">
+            {ETICHETE_SINTEZA[synth.synthesis_type] ?? synth.synthesis_type}
+          </span>
+          {synth.categorie_nume && (
+            <span className={styles.categorie}>{synth.categorie_nume}</span>
+          )}
+        </div>
+
         <div className={styles.priceGroup}>
           <span className={styles.price}>{formatEur(synth.price)}</span>
           {synth.price > 0 && (

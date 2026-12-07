@@ -232,3 +232,37 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Etapa 10: etichetă categorie și acțiuni CRUD (Editează / Șterge / Renunță) */
+.categoryTag {
+  display: inline-block;
+  font-size: 0.78rem;
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.crudActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.cancel {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cancel:hover {
+  background: var(--accent-soft);
+}

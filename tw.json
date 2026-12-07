@@ -2,5 +2,6 @@
   "resource": "synthuri",
   "title": "title",
   "done": "owned",
-  "sample": { "synthesis_type": "analog" }
+  "sample": { "synthesis_type": "analog", "categorie_id": 1 },
+  "categories": "categorii"
 }
