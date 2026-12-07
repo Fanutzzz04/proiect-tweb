@@ -4,8 +4,7 @@ import { parseId, valideazaSynth } from "../validation.js";
 
 const router = Router();
 
-// Etapa 10: utilizator demo fix. În Etapa 11 vine din token JWT.
-const DEMO_USER_ID = 1;
+
 
 const SELECT_SYNTH = `
   SELECT s.id, s.title, s.owned, s.synthesis_type, s.categorie_id,
@@ -38,7 +37,7 @@ async function loadSynth(req, res) {
     res.status(400).json({ error: "Id invalid" });
     return null;
   }
-  const synth = await getSynth(id, DEMO_USER_ID);
+  const synth = await getSynth(id, req.user.id);
   if (!synth) {
     res.status(404).json({ error: "Sintetizatorul nu există" });
     return null;
@@ -50,7 +49,7 @@ async function loadSynth(req, res) {
 router.get("/", async (req, res) => {
   const [rows] = await pool.query(
     `${SELECT_SYNTH} WHERE s.user_id = ? ORDER BY s.owned ASC, s.created_at DESC, s.id DESC`,
-    [DEMO_USER_ID]
+    [req.user.id]
   );
   res.json(rows.map(mapSynth));
 });
@@ -72,7 +71,7 @@ router.post("/", async (req, res) => {
     `INSERT INTO synthuri (user_id, categorie_id, title, owned, synthesis_type, brand, price, polyphony, year, image, youtubeId, description)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
-      DEMO_USER_ID,
+      req.user.id,
       date.categorie_id ?? null,
       date.title,
       date.owned ?? false,
@@ -87,7 +86,7 @@ router.post("/", async (req, res) => {
     ]
   );
 
-  res.status(201).json(await getSynth(result.insertId, DEMO_USER_ID));
+  res.status(201).json(await getSynth(result.insertId, req.user.id));
 });
 
 // PATCH /synthuri/:id
@@ -108,10 +107,10 @@ router.patch("/:id", async (req, res) => {
   const set = coloane.map((col) => `${col} = ?`).join(", ");
   await pool.query(
     `UPDATE synthuri SET ${set} WHERE id = ? AND user_id = ?`,
-    [...coloane.map((col) => date[col]), synth.id, DEMO_USER_ID]
+    [...coloane.map((col) => date[col]), synth.id, req.user.id]
   );
 
-  res.json(await getSynth(synth.id, DEMO_USER_ID));
+  res.json(await getSynth(synth.id, req.user.id));
 });
 
 // DELETE /synthuri/:id
@@ -121,7 +120,7 @@ router.delete("/:id", async (req, res) => {
 
   await pool.query("DELETE FROM synthuri WHERE id = ? AND user_id = ?", [
     synth.id,
-    DEMO_USER_ID,
+    req.user.id,
   ]);
   res.status(204).end();
 });

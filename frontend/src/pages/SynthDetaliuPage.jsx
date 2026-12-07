@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   deleteSynth,
+  fetchCatalogSynth,
   fetchCategorii,
-  fetchSynth,
   updateSynth,
 } from "../api.js";
 import { ETICHETE_SINTEZA } from "../constants.js";
+import { useAuth } from "../auth/AuthContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import { useCurrency } from "../context/CurrencyContext.jsx";
 import SynthArtwork from "../components/SynthArtwork.jsx";
@@ -18,6 +19,7 @@ import styles from "./SynthDetaliuPage.module.css";
 export default function SynthDetaliuPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { user } = useAuth();
   const { addToCart } = useCart();
   const { formatEur, formatRon, formatRateValue } = useCurrency();
   const [synth, setSynth] = useState(null);
@@ -28,7 +30,7 @@ export default function SynthDetaliuPage() {
 
   useEffect(() => {
     let ignore = false;
-    Promise.all([fetchSynth(id), fetchCategorii()])
+    Promise.all([fetchCatalogSynth(id), fetchCategorii()])
       .then(([dateSynth, dateCategorii]) => {
         if (!ignore) {
           setSynth(dateSynth);
@@ -58,7 +60,7 @@ export default function SynthDetaliuPage() {
     if (!window.confirm(`Ștergi „${synth.title}”?`)) return;
     try {
       await deleteSynth(synth.id);
-      navigate("/");
+      navigate("/admin");
     } catch (err) {
       setError(err.message);
     }
@@ -105,7 +107,7 @@ export default function SynthDetaliuPage() {
         </div>
 
         <div className={styles.infoCol}>
-          {editare ? (
+          {user && editare ? (
             <>
               <h2>Editează echipamentul</h2>
               <SynthForm
@@ -135,7 +137,9 @@ export default function SynthDetaliuPage() {
                     {synth.categorie_nume}
                   </span>
                 )}
-                <span className={styles.stockTag}>● În stoc showroom</span>
+                <span className={styles.stockTag}>
+                  {synth.owned ? "● În stoc showroom" : "○ La comandă"}
+                </span>
               </div>
 
               <h2
@@ -173,8 +177,8 @@ export default function SynthDetaliuPage() {
                 <dd>{synth.polyphony ?? "Polifonic"}</dd>
                 <dt>An generație</dt>
                 <dd>{synth.year ?? 2024}</dd>
-                <dt>Status studio</dt>
-                <dd>{synth.owned ? "În studio" : "Disponibil / Wishlist"}</dd>
+                <dt>Disponibilitate</dt>
+                <dd>{synth.owned ? "În stoc" : "La comandă"}</dd>
                 <dt>Cod catalog</dt>
                 <dd>#{synth.id}</dd>
               </dl>
@@ -198,24 +202,26 @@ export default function SynthDetaliuPage() {
                 </Link>
               </div>
 
-              <div className={styles.crudActions}>
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  onClick={() => setEditare(true)}
-                  data-testid="detail-edit"
-                >
-                  Editează
-                </button>
-                <button
-                  type="button"
-                  className="btn-danger"
-                  onClick={handleDelete}
-                  data-testid="detail-delete"
-                >
-                  Șterge
-                </button>
-              </div>
+              {user && (
+                <div className={styles.crudActions}>
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={() => setEditare(true)}
+                    data-testid="detail-edit"
+                  >
+                    Editează
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-danger"
+                    onClick={handleDelete}
+                    data-testid="detail-delete"
+                  >
+                    Șterge
+                  </button>
+                </div>
+              )}
             </>
           )}
         </div>

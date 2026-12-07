@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../auth/AuthContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import CartDrawer from "./CartDrawer.jsx";
 import styles from "./Layout.module.css";
@@ -14,13 +15,20 @@ function navClass({ isActive }) {
 
 export default function Layout() {
   const [tema, setTema] = useState(temaInitiala);
+  const { user, logout } = useAuth();
   const { totalCount, openCart } = useCart();
   const location = useLocation();
+  const navigate = useNavigate();
 
   function handleTema() {
     const noua = tema === "dark" ? "light" : "dark";
     setTema(noua);
     document.documentElement.dataset.theme = noua;
+  }
+
+  function handleLogout() {
+    logout();
+    navigate("/login");
   }
 
   return (
@@ -42,6 +50,27 @@ export default function Layout() {
             <NavLink to="/despre" className={navClass}>
               Atelier
             </NavLink>
+
+            {user ? (
+              <>
+                <NavLink to="/admin" className={navClass}>
+                  Administrare
+                </NavLink>
+                <span className={styles.user}>{user.nume}</span>
+                <button
+                  type="button"
+                  className={styles.logout}
+                  onClick={handleLogout}
+                  data-testid="logout"
+                >
+                  Ieșire
+                </button>
+              </>
+            ) : (
+              <NavLink to="/login" className={navClass}>
+                Autentificare
+              </NavLink>
+            )}
           </nav>
 
           <div className={styles.actions}>
@@ -80,7 +109,7 @@ export default function Layout() {
         </div>
       </footer>
 
-      {location.pathname !== "/wishlist" && (
+      {user && location.pathname !== "/wishlist" && (
         <Link
           to="/wishlist"
           className={styles.floatingWishlist}

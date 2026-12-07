@@ -205,3 +205,21 @@ All components and pages use dedicated `.module.css` files, while `index.css` ho
 | S10-R7 | compose up starts the DB, down -v resets it | [`docker-compose.yml`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/docker-compose.yml) | run both |
 | S10-R8 | README Stage 10 section + AI log | [`README.md`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/README.md), [`ai-log/etapa-10.md`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/ai-log/etapa-10.md) | read |
 | S10-R9 | commit `"Stage 10"` pushed | [`commits/main`](https://github.com/Fanutzzz04/proiect-tweb/commits/main) | commit history |
+
+## Checklist Stage 11
+
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S11-R1 | registration creates account, DB stores only `$2b$` bcrypt hash | [`routes/auth.js`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/backend/src/routes/auth.js), [`database/schema.sql`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/database/schema.sql) | register, check MariaDB `users` |
+| S11-R2 | login with wrong credentials returns 401 with generic message | [`routes/auth.js`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/backend/src/routes/auth.js) | try wrong email / password |
+| S11-R3 | protected route without token returns 401 | [`middleware/auth.js`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/backend/src/middleware/auth.js), [`app.js`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/backend/src/app.js) | `curl /synthuri` without token |
+| S11-R4 | two users see different lists | [`routes/synthuri.js`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/backend/src/routes/synthuri.js), [`AdminStocPage.jsx`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/pages/AdminStocPage.jsx) | login with two accounts |
+| S11-R5 | 404 on another user's item for read, edit, and delete | [`routes/synthuri.js`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/backend/src/routes/synthuri.js) | `curl` GET/PATCH/DELETE with other id |
+| S11-R6 | `user_id` comes only from `req.user.id` | [`routes/synthuri.js`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/backend/src/routes/synthuri.js) | inspect SQL queries |
+| S11-R7 | page reload keeps session, logout closes it | [`AuthContext.jsx`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/auth/AuthContext.jsx), [`Layout.jsx`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/frontend/src/components/Layout.jsx) | refresh page, click `Ieșire` |
+| S11-R8 | README Stage 11 section + AI log | [`README.md`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/README.md), [`ai-log/etapa-11.md`](https://github.com/Fanutzzz04/proiect-tweb/blob/main/ai-log/etapa-11.md) | read |
+| S11-R9 | commit `"Stage 11"` pushed | [`commits/main`](https://github.com/Fanutzzz04/proiect-tweb/commits/main) | commit history |
+
+
+
+

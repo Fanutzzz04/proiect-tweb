@@ -1,4 +1,3 @@
-
 SET NAMES utf8mb4;
 
 CREATE DATABASE IF NOT EXISTS synthub
@@ -53,16 +52,18 @@ INSERT INTO categorii (nume) VALUES
   ('Eurorack'),
   ('Portabil');
 
--- Utilizator demo (autentificarea JWT vine în Etapa 11)
-INSERT INTO users (id, nume, email, parola_hash)
-VALUES (1, 'Utilizator Demo', 'demo@synthub.local', 'not-set-until-s11');
+-- Utilizatori demo, parola pentru amândoi: parola123 (hash bcrypt, cost 10)
+INSERT INTO users (id, nume, email, parola_hash) VALUES
+  (1, 'Ana Demo', 'ana@synthub.local', '$2b$10$HFA5AEE1YiIQ3gqqta6b9.yxY9arLAxWj9EVfMuje3PeDMuipcoEC'),
+  (2, 'Bogdan Demo', 'bogdan@synthub.local', '$2b$10$HFA5AEE1YiIQ3gqqta6b9.yxY9arLAxWj9EVfMuje3PeDMuipcoEC'),
+  (3, 'Ștefan Istrate', 'istratestefan752@gmail.com', '$2b$10$HFA5AEE1YiIQ3gqqta6b9.yxY9arLAxWj9EVfMuje3PeDMuipcoEC');
 
--- Date inițiale: sintetizatoare (inclusiv unul fără categorie pentru testul LEFT JOIN)
+-- Elemente diferite pentru fiecare utilizator, ca separarea datelor să se vadă
 INSERT INTO synthuri (user_id, categorie_id, title, owned, synthesis_type, brand, price, polyphony, year, description) VALUES
   (1, 1, 'Moog Subsequent 37', TRUE, 'analog', 'Moog Music', 1899, '2 voci (Parafonic)', 2017, 'Sintetizator analogic cu filtru ladder clasic și 37 de clape.'),
   (1, 2, 'Korg Minilogue xd', FALSE, 'analog', 'Korg', 649, '4 voci (Polifonic)', 2019, 'Polisintetizator analogic cu motor digital multi-engine și efecte stereo.'),
   (1, 1, 'Sequential Prophet-6', TRUE, 'analog', 'Sequential', 3499, '6 voci (Polifonic)', 2015, 'Arhitectură complet analogică discretă inspirată de Prophet-5.'),
   (1, 4, 'Roland JU-06A', TRUE, 'digital', 'Roland', 399, '4 voci (Polifonic)', 2019, 'Recreează sunetul Juno-60 și Juno-106 într-un format compact.'),
-  (1, 3, 'Make Noise 0-Coast', FALSE, 'modular', 'Make Noise', 529, 'Monofonic', 2016, 'Sintetizator semi-modular care combină sinteza East Coast și West Coast.'),
-  (1, 2, 'Elektron Digitakt II', FALSE, 'groovebox', 'Elektron', 999, '16 piste stereo', 2024, 'Sampler și sequencer stereo pentru performanță live și studio.'),
-  (1, NULL, 'Arturia PolyBrute 12', FALSE, 'hybrid', 'Arturia', 3999, '12 voci (Polifonic)', 2024, 'Sintetizator polifonic expresiv cu claviatură FullTouch MPE.');
+  (2, 3, 'Make Noise 0-Coast', FALSE, 'modular', 'Make Noise', 529, 'Monofonic', 2016, 'Sintetizator semi-modular care combină sinteza East Coast și West Coast.'),
+  (2, 2, 'Elektron Digitakt II', FALSE, 'groovebox', 'Elektron', 999, '16 piste stereo', 2024, 'Sampler și sequencer stereo pentru performanță live și studio.'),
+  (2, NULL, 'Arturia PolyBrute 12', FALSE, 'hybrid', 'Arturia', 3999, '12 voci (Polifonic)', 2024, 'Sintetizator polifonic expresiv cu claviatură FullTouch MPE.');

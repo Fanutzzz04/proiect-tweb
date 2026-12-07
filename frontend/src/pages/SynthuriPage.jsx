@@ -1,16 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import SynthList from "../components/SynthList.jsx";
-import SynthForm from "../components/SynthForm.jsx";
 import Reveal from "../components/Reveal.jsx";
 import { TIPURI_SINTEZA } from "../constants.js";
-import {
-  createSynth,
-  deleteSynth,
-  fetchCategorii,
-  fetchSynthuri,
-  updateSynth,
-} from "../api.js";
+import { fetchCatalog } from "../api.js";
 import styles from "./SynthuriPage.module.css";
 
 const BRANDS = [
@@ -28,7 +21,6 @@ const BRANDS = [
 
 export default function SynthuriPage() {
   const [synthuri, setSynthuri] = useState([]);
-  const [categorii, setCategorii] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [search, setSearch] = useState("");
@@ -39,14 +31,9 @@ export default function SynthuriPage() {
     let ignore = false;
     async function load() {
       try {
-        // cele două cereri pleacă în paralel
-        const [dateSynthuri, dateCategorii] = await Promise.all([
-          fetchSynthuri(),
-          fetchCategorii(),
-        ]);
+        const dateSynthuri = await fetchCatalog();
         if (!ignore) {
           setSynthuri(dateSynthuri);
-          setCategorii(dateCategorii);
         }
       } catch (err) {
         if (!ignore) setError(err.message);
@@ -60,33 +47,8 @@ export default function SynthuriPage() {
     };
   }, []);
 
-  async function handleAdd(synth) {
-    const creat = await createSynth(synth);
-    setSynthuri((prev) => [creat, ...prev]); // cele mai noi primele, ca la server
-  }
-
-  async function handleToggle(id) {
-    const synth = synthuri.find((s) => s.id === id);
-    if (!synth) return;
-    try {
-      const actualizat = await updateSynth(id, { owned: !synth.owned });
-      setSynthuri((prev) => prev.map((s) => (s.id === id ? actualizat : s)));
-    } catch (err) {
-      setError(err.message);
-    }
-  }
-
-  async function handleDelete(id) {
-    try {
-      await deleteSynth(id);
-      setSynthuri((prev) => prev.filter((s) => s.id !== id));
-    } catch (err) {
-      setError(err.message);
-    }
-  }
-
-  const ownedCount = synthuri.filter((s) => s.owned).length;
-  const wishlistCount = synthuri.length - ownedCount;
+  const inStockCount = synthuri.filter((s) => s.owned).length;
+  const onOrderCount = synthuri.length - inStockCount;
 
   const filtered = synthuri
     .filter((s) => {
@@ -186,19 +148,19 @@ export default function SynthuriPage() {
                 <span>Instrumente</span>
               </div>
               <div>
-                <strong>{ownedCount}</strong>
-                <span>În studio</span>
+                <strong>{inStockCount}</strong>
+                <span>În stoc</span>
               </div>
               <div>
-                <strong>{wishlistCount}</strong>
-                <span>Disponibile</span>
+                <strong>{onOrderCount}</strong>
+                <span>La comandă</span>
               </div>
             </div>
           </div>
         </section>
       </Reveal>
 
-      {/* 4. CATALOG FULL-WIDTH */}
+      {/* 4. CATALOG FULL-WIDTH (PUBLIC) */}
       <section id="catalog" className={styles.catalogSection}>
         <Reveal>
           <div className={styles.catalogHead}>
@@ -275,31 +237,7 @@ export default function SynthuriPage() {
           </p>
         )}
 
-        {!loading && (
-          <SynthList
-            synthuri={filtered}
-            onToggle={handleToggle}
-            onDelete={handleDelete}
-          />
-        )}
-      </section>
-
-      {/* 5. SECȚIUNEA ATELIER — FORMULARUL DE ADĂUGARE */}
-      <section id="atelier" className={styles.atelierSection}>
-        <div className={styles.atelierInfo}>
-          <span className={styles.heroKicker}>Catalog &amp; Arhivare</span>
-          <h2>Adaugă un instrument nou în galerie</h2>
-          <p>
-            Completează fișa unui sintetizator nou pentru a-l salva direct în
-            baza de date a showroom-ului. Poți atașa o fotografie reală prin URL
-            sau cale locală.
-          </p>
-          <div className={styles.atelierNote}>
-            Sincronizare directă cu API-ul REST · Validare instantanee
-          </div>
-        </div>
-
-        <SynthForm categorii={categorii} onSubmit={handleAdd} />
+        {!loading && <SynthList synthuri={filtered} />}
       </section>
     </>
   );

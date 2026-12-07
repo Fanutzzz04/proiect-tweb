@@ -5,13 +5,20 @@ import { useCurrency } from "../context/CurrencyContext.jsx";
 import SynthArtwork from "./SynthArtwork.jsx";
 import styles from "./SynthCard.module.css";
 
-export default function SynthCard({ synth, onToggle, onDelete }) {
+export default function SynthCard({
+  synth,
+  onToggle,
+  onDelete,
+  canManage = false,
+}) {
   const { addToCart } = useCart();
   const { formatEur, formatRon } = useCurrency();
 
   return (
     <li
-      className={synth.owned ? `${styles.card} ${styles.done}` : styles.card}
+      className={
+        canManage && synth.owned ? `${styles.card} ${styles.done}` : styles.card
+      }
       data-testid="item"
       data-id={synth.id}
     >
@@ -55,16 +62,22 @@ export default function SynthCard({ synth, onToggle, onDelete }) {
       </p>
 
       <div className={styles.footerBar}>
-        <label className={styles.toggleLabel}>
-          <input
-            type="checkbox"
-            checked={synth.owned}
-            onChange={() => onToggle(synth.id)}
-            aria-label={`Wishlist ${synth.title}`}
-            data-testid="item-toggle"
-          />
-          <span>{synth.owned ? "În Wishlist" : "Wishlist"}</span>
-        </label>
+        {canManage && onToggle ? (
+          <label className={styles.toggleLabel}>
+            <input
+              type="checkbox"
+              checked={synth.owned}
+              onChange={() => onToggle(synth.id)}
+              aria-label={`Stoc ${synth.title}`}
+              data-testid="item-toggle"
+            />
+            <span>{synth.owned ? "În stoc" : "Indisponibil"}</span>
+          </label>
+        ) : (
+          <span className={styles.toggleLabel}>
+            {synth.owned ? "În stoc" : "La comandă"}
+          </span>
+        )}
 
         <div className={styles.actions}>
           <button
@@ -74,15 +87,18 @@ export default function SynthCard({ synth, onToggle, onDelete }) {
           >
             + Coș
           </button>
-          <button
-            type="button"
-            className="btn-danger"
-            onClick={() => onDelete(synth.id)}
-            aria-label={`Șterge ${synth.title}`}
-            data-testid="item-delete"
-          >
-            Șterge
-          </button>
+
+          {canManage && onDelete && (
+            <button
+              type="button"
+              className="btn-danger"
+              onClick={() => onDelete(synth.id)}
+              aria-label={`Șterge ${synth.title}`}
+              data-testid="item-delete"
+            >
+              Șterge
+            </button>
+          )}
         </div>
       </div>
     </li>
